@@ -1,0 +1,438 @@
+{
+  "WholeAudit.lean": "ea65833ab03672644b8f3d7d65604c0b3c1eb3f7736afea1c7f4e4c4306f4843",
+  "imports": {
+    "Asymptotic": [
+      "Statement"
+    ],
+    "Audit": [
+      "Main"
+    ],
+    "Buchstab": [
+      "Square"
+    ],
+    "CoeffBound": [
+      "Orthogonal"
+    ],
+    "Conjectures.Goldbach.Landau1900Selberg1954KPrimeFactorsAsymptotic.Mertens": [],
+    "CovCRT": [],
+    "CovCover": [
+      "CovDimension",
+      "CovLower",
+      "CovLoss"
+    ],
+    "CovDimension": [
+      "CovInterval",
+      "CovMertens"
+    ],
+    "CovInterval": [
+      "CovCRT",
+      "Statement"
+    ],
+    "CovLoss": [
+      "CovInterval"
+    ],
+    "CovLower": [
+      "Statement"
+    ],
+    "CovMertens": [
+      "Statement",
+      "Conjectures.Goldbach.Landau1900Selberg1954KPrimeFactorsAsymptotic.Mertens"
+    ],
+    "Covariance": [
+      "Moment"
+    ],
+    "Dens": [
+      "DensDefs",
+      "DensMoment"
+    ],
+    "DensChar": [],
+    "DensDecay": [],
+    "DensDefs": [],
+    "DensInversion": [],
+    "DensMoment": [
+      "DensChar",
+      "DensDecay",
+      "DensInversion",
+      "Law"
+    ],
+    "Fill": [
+      "FillD"
+    ],
+    "FillA": [
+      "Regular"
+    ],
+    "FillB": [
+      "FillA"
+    ],
+    "FillC": [
+      "FillA"
+    ],
+    "FillD": [
+      "FillB",
+      "FillC"
+    ],
+    "Gain": [
+      "GainDensity",
+      "GainMoment"
+    ],
+    "GainDensity": [
+      "DensDefs",
+      "Law"
+    ],
+    "GainMoment": [
+      "Reduction",
+      "Prefix",
+      "Jump"
+    ],
+    "Jump": [
+      "Moment"
+    ],
+    "Law": [
+      "LawExists",
+      "LawDerivative",
+      "LawDensity"
+    ],
+    "LawCompact": [],
+    "LawDensity": [],
+    "LawDerivative": [],
+    "LawExists": [
+      "LawCompact",
+      "LawLaplace"
+    ],
+    "LawLaplace": [],
+    "LawScale": [
+      "LawUniform"
+    ],
+    "LawUniform": [
+      "Law",
+      "LawWeak",
+      "Prefix"
+    ],
+    "LawWeak": [],
+    "LocalCharge": [
+      "LocalTaylor"
+    ],
+    "LocalError": [
+      "Jump",
+      "Reduction",
+      "ProjKernel",
+      "DensDefs"
+    ],
+    "LocalTaylor": [
+      "LocalError"
+    ],
+    "LossBounds": [
+      "LocalCharge",
+      "GainDensity",
+      "Tail"
+    ],
+    "Main": [
+      "Model",
+      "Fill",
+      "Pre",
+      "Asymptotic",
+      "CovCover"
+    ],
+    "Model": [
+      "LossBounds",
+      "RatioBound",
+      "Dens",
+      "LawScale",
+      "Gain",
+      "Tiny",
+      "SumLoss",
+      "SumLossSmall",
+      "Positive"
+    ],
+    "Moment": [
+      "ProjDefs",
+      "CoeffBound",
+      "Regular"
+    ],
+    "Orthogonal": [
+      "Square"
+    ],
+    "Positive": [
+      "Proj",
+      "Covariance",
+      "Prefix"
+    ],
+    "Pre": [
+      "PreParam",
+      "PreTransfer"
+    ],
+    "PreBand": [
+      "Statement"
+    ],
+    "PreParam": [
+      "PreSplit"
+    ],
+    "PreRestrict": [
+      "PreSplit"
+    ],
+    "PreSieve": [
+      "PreSplit"
+    ],
+    "PreSplit": [
+      "PreSum"
+    ],
+    "PreSum": [
+      "PreBand"
+    ],
+    "PreTransfer": [
+      "PreSieve",
+      "PreRestrict"
+    ],
+    "Prefix": [
+      "Moment"
+    ],
+    "Proj": [
+      "ProjFirst",
+      "ProjBudget"
+    ],
+    "ProjBudget": [
+      "ProjSquare"
+    ],
+    "ProjDefs": [
+      "Statement"
+    ],
+    "ProjFirst": [
+      "ProjKernel"
+    ],
+    "ProjKernel": [
+      "ProjSquare"
+    ],
+    "ProjSquare": [
+      "ProjDefs",
+      "CoeffBound"
+    ],
+    "RatioBound": [
+      "RatioInterp",
+      "RatioTail"
+    ],
+    "RatioInterp": [
+      "RatioTaylor"
+    ],
+    "RatioTail": [
+      "LawExists"
+    ],
+    "RatioTaylor": [
+      "DensDefs"
+    ],
+    "Reduction": [
+      "Covariance"
+    ],
+    "Regular": [
+      "Statement"
+    ],
+    "Square": [],
+    "Statement": [
+      "Buchstab",
+      "Orthogonal"
+    ],
+    "SumLoss": [
+      "SumLossTail",
+      "SumLossSmall"
+    ],
+    "SumLossSmall": [
+      "Reduction"
+    ],
+    "SumLossTail": [
+      "Prefix"
+    ],
+    "Tail": [
+      "TailA"
+    ],
+    "TailA": [
+      "Prefix",
+      "Reduction"
+    ],
+    "Tiny": [
+      "Reduction",
+      "TinyBound"
+    ],
+    "TinyBound": [
+      "TinyGrid"
+    ],
+    "TinyGrid": [
+      "Prefix"
+    ]
+  },
+  "lean": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+  "order": [
+    "Square",
+    "Buchstab",
+    "Orthogonal",
+    "Statement",
+    "ProjDefs",
+    "CoeffBound",
+    "Regular",
+    "Moment",
+    "Jump",
+    "Covariance",
+    "Reduction",
+    "ProjSquare",
+    "ProjKernel",
+    "DensDefs",
+    "LocalError",
+    "LocalTaylor",
+    "LocalCharge",
+    "LawCompact",
+    "LawLaplace",
+    "LawExists",
+    "LawDerivative",
+    "LawDensity",
+    "Law",
+    "GainDensity",
+    "Prefix",
+    "TailA",
+    "Tail",
+    "LossBounds",
+    "RatioTaylor",
+    "RatioInterp",
+    "RatioTail",
+    "RatioBound",
+    "DensChar",
+    "DensDecay",
+    "DensInversion",
+    "DensMoment",
+    "Dens",
+    "LawWeak",
+    "LawUniform",
+    "LawScale",
+    "GainMoment",
+    "Gain",
+    "TinyGrid",
+    "TinyBound",
+    "Tiny",
+    "SumLossTail",
+    "SumLossSmall",
+    "SumLoss",
+    "ProjFirst",
+    "ProjBudget",
+    "Proj",
+    "Positive",
+    "Model",
+    "FillA",
+    "FillB",
+    "FillC",
+    "FillD",
+    "Fill",
+    "PreBand",
+    "PreSum",
+    "PreSplit",
+    "PreParam",
+    "PreSieve",
+    "PreRestrict",
+    "PreTransfer",
+    "Pre",
+    "Asymptotic",
+    "CovCRT",
+    "CovInterval",
+    "Conjectures.Goldbach.Landau1900Selberg1954KPrimeFactorsAsymptotic.Mertens",
+    "CovMertens",
+    "CovDimension",
+    "CovLower",
+    "CovLoss",
+    "CovCover",
+    "Main",
+    "Audit"
+  ],
+  "packages": {
+    "Cli": "50810f72af7618bee62fe9800dc26e806c188703",
+    "LeanSearchClient": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+    "Qq": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+    "aesop": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+    "batteries": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+    "importGraph": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "plausible": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+    "proofwidgets": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+  },
+  "sources": {
+    "src/Asymptotic.lean": "4d635f3088f174f90ea95a6ee18db3f965f420a7096824586fce5bc4733b361f",
+    "src/Audit.lean": "6fd23492540fe50c86cf69f17d597fa87faa2dadc77405df1d879f6ad3837eb7",
+    "src/Buchstab.lean": "b046da2177dba9f22d2ff477603b41f68e34e13d70cb5c91534abf9c4e1eec8b",
+    "src/CoeffBound.lean": "b68de48de18c7ec1996b40416695daf3754cdaef2b066ee4537a98bac0e2dd32",
+    "src/Conjectures/Goldbach/Landau1900Selberg1954KPrimeFactorsAsymptotic/Mertens.lean": "66e6c049eb49ffe5575475818e2eb8e38365c7be3febef1573a12299d7b22bed",
+    "src/CovCRT.lean": "358f4a6dad6fa58075f03fe7fb1eadf83bbfac07c27f7c9329111c40494edde6",
+    "src/CovCover.lean": "0f54c6403bcf6f475591749266f158f6a81d6ac77bb0c73a628a8fa013ba6abe",
+    "src/CovDimension.lean": "a82042cfebfee10dac3a8534bd03d2860dc3499d08ea48df8fd2d6ed38c90dc2",
+    "src/CovInterval.lean": "1f4a19e98e3f8b7c55d6ef4917ec812b4d98ecb255bf661084f974bf01f7518e",
+    "src/CovLoss.lean": "158d8fc7554ddbf20eb2129a4ea190885178e75ebd40ffe049b1030fc11d9d7d",
+    "src/CovLower.lean": "3d10964cf4bed00d455f3071216547e466fec9498edbbf4e8d90bcf0c1d12cdf",
+    "src/CovMertens.lean": "102301d816261f2d49017725119ebd8daf9137f7eca8461e347f0a86621d7b93",
+    "src/Covariance.lean": "9554a6b3762b538fff518f43aff895e7fd9e5348d5502753f9bd71aabe97f5c1",
+    "src/Dens.lean": "6ec9c2cb4ca50f563e9fd8cef434557be66c19f12d909bfccf3d407cfc2bb093",
+    "src/DensChar.lean": "5e1c140d78e1bfb40cb2ef6358e3b6c98216caa163cc32048ace12c1740f098d",
+    "src/DensDecay.lean": "0d73d770c808001baadd5db67096035b743690e851379246ac04e5f832554c07",
+    "src/DensDefs.lean": "e76399033c285cfa971bd00cb3eaae1458a01d4065da3f504ec76aa1c34b994e",
+    "src/DensInversion.lean": "0bd1ace5a9252bcd307836ec9fae2e85ef0bebe38d669a93ff8c35fe2998262a",
+    "src/DensMoment.lean": "21c242144c52c10086c24ad8983ce183eb4704ac38838dfa6a7b8fcfe7dbc2bc",
+    "src/Fill.lean": "59453bbdb19bcfe3295e40d2e13bca6e4d3e1400bb4570babfba0d3f92594db9",
+    "src/FillA.lean": "1857749761ed9b80a7e202a75e46f2dc40568e6aebd1323251ebdf87265f483a",
+    "src/FillB.lean": "fe84909e3920e977d170c39f0dba5de2e60cd0a4fdf0dc22deea1e31a6057ff8",
+    "src/FillC.lean": "690f3a275d1b8bbb988a1f02d5902a3ea9c007192b711199da74ed32ab9e8da6",
+    "src/FillD.lean": "c89d209a405a438a6132dc502901806fcb085f2b5ad15b39721210eaa12f251e",
+    "src/Gain.lean": "6e8816d317f5bd5b31e78b1ca6781e90e4a6fc0257d721ea1802d518c6535fec",
+    "src/GainDensity.lean": "40e59cffbe2f581cb628621eb4400f90e3d2937ff4016b37213ace0018ea54cd",
+    "src/GainMoment.lean": "cacbcaccdff8f1d1132d5c2d1a11f2ca619a9ca2ac2bc6533a06b339f4785590",
+    "src/Jump.lean": "3cdd92a2316930d2cdbf41ad80bb50eb2a0f8fa378fbb97d0da8f6f8cd4ba861",
+    "src/Law.lean": "46831564c7ec30d5bb08a0cd70d1a75ba6d603a8126d90be50ba1c926cb47687",
+    "src/LawCompact.lean": "dab23ec8f8aef39f123a0847970ed3f3986efd48bf00e7db084f756e4fbea723",
+    "src/LawDensity.lean": "5c0885d5a9489a65dc45fffcbe91bd8c14f037353cfae0579ac184caa3d76ff2",
+    "src/LawDerivative.lean": "64466764f47d2be6dd136d1f00a75bb52cd86ddfff8457194be3a653d460e802",
+    "src/LawExists.lean": "9e35fb399e0100c9c62622d495b793094e47a72d790e4fd3a190d23af5e28576",
+    "src/LawLaplace.lean": "f9088923f43679ff55ab67bbc411de27d3ce1031b1008dd45e4c8e618533a81b",
+    "src/LawScale.lean": "843468820d0cd5763f3e8396aff91c842ad89d15fe11e6a4376c32e735fb8024",
+    "src/LawUniform.lean": "2d4ee607bf891f6a46f52a48277af7fbbcff72250cea5098489ccd7601e44e71",
+    "src/LawWeak.lean": "146c0032f8275900827a86e22411ad9f54ff3c273ee4658cd9add455b7a46c21",
+    "src/LocalCharge.lean": "5f74f37ddda4f76c6faa8a82d8d28ec9497d45fe84532311fc3a449cda5f9c01",
+    "src/LocalError.lean": "97e06cda848a065aa781311230f11a179ebe4e162d2c2be41e31a9a89a25f7e5",
+    "src/LocalTaylor.lean": "87a6528b0bf509ea325f089144d833c1a424eed323b91dd65d58e15d3cf9371a",
+    "src/LossBounds.lean": "a7b06a8097ad2b29472c9926052ed70443026d1fce4183b7183a2099e8a0a1d4",
+    "src/Main.lean": "c3ad2591c262a01f4e79097bc9bcdb3af9b7e34976c0c8afa8b0629f9ad49d8f",
+    "src/Model.lean": "e38289e98ab39bc68939184e9c2d438234b2a8f1aa730a8da31accadeb7c277a",
+    "src/Moment.lean": "8ddff50d2e36a0bf493f02d23e21d1870b02c1ecf0b77dd75c272c13a3ec2019",
+    "src/Orthogonal.lean": "5d23ec01c826db950aedd5a1266f083d3383de9fbde53724d4ecf6f174ec40e6",
+    "src/Positive.lean": "6b2565a8902dea0b10b5a6accf3e6667680b0679ce810d7c56a9fbdaab53b36c",
+    "src/Pre.lean": "a2d35da92579f23381f739d58e4c869b5070659263f26060935673f3858ac6e4",
+    "src/PreBand.lean": "4d51dca9b9da97dbe41a0231a507000f96bfbe77a15771adcf7cfaa3f17dd7e2",
+    "src/PreParam.lean": "6ac63d1ceee5692778d341f0426c98540ac3c2e529f477c33146037dd6cd8d56",
+    "src/PreRestrict.lean": "db81a82edbe25192801c9297a6f79d4106019514da8874d20a01ad1c0f4f6191",
+    "src/PreSieve.lean": "0dd971f4355cf081e63983c70fcffecd1e83ce3912f444416a04d2857b8e7daa",
+    "src/PreSplit.lean": "9310f4ee628f416d102a31c2455e359b4fa591b00463e22737bc4460d1d625f4",
+    "src/PreSum.lean": "422a99c5b55c6d9fb3ca3263fe3f749d789fcbf1178ce7d2ee61d8d671923896",
+    "src/PreTransfer.lean": "f1433de892e16909a28814fa85402ebb66527153c6f4c4977e63f2959b14d50f",
+    "src/Prefix.lean": "21a7c3e292bd9a08cf40f0b3da1c827b6ef563b9568c24067164edc5519734ed",
+    "src/Proj.lean": "8d26f94ab80ed7df55e5cdcef43d7ff2b646eed22c4a097daf09507c43c94141",
+    "src/ProjBudget.lean": "af829c3d5db469c23d21c19c834cf4a937e023092df738b5b210fb4a9b1e549d",
+    "src/ProjDefs.lean": "4c165cb88f8c4192fa85f9afaf44a44264a92a0bf67fd98d5484b5bfc660bba5",
+    "src/ProjFirst.lean": "06dcac2ccb97f8f9422c07b9016cb3332accc06c83a36bb8251a29152281cee0",
+    "src/ProjKernel.lean": "db9a50e5151a4dd3a0c66dca0b568ab0c7a9319b6c172c556ceb24efdf894732",
+    "src/ProjSquare.lean": "b36b8f830fc97539f540551c0bd659886ff9c2d6dde7c522fbce2ae0dd56e7f6",
+    "src/RatioBound.lean": "ef8a6258caeae1c6d92e0512ae9451a478c624beae87387135e3d0cffe2141a9",
+    "src/RatioInterp.lean": "889f0416131311c783a1c3cc727aa506f14f934f8780c5e94ee12ab06f721f34",
+    "src/RatioTail.lean": "dd2d3409be3a1e00a172a8c3883ed495eb41e0d715d5cacc2e319f265fdebe00",
+    "src/RatioTaylor.lean": "4c1f1508942fe47cabe6615e139667d98cde6380115e9955f496f366105732d5",
+    "src/Reduction.lean": "6a27369894e7a33276f268f8889a83d2e7cfdc4cbd4db116499eecf06fd81aa5",
+    "src/Regular.lean": "f2fff1952fbb07f25ce24016a02804bb60a9b1f26c4a7d573d7aaff3adbb3946",
+    "src/Square.lean": "2d29ca6d45e1b91067f55750bb545542bcef6804b630580db3a6b5f9f62bd155",
+    "src/Statement.lean": "5818246181848d528751326dec950343065037a12af81fbcef7b2cf1bb68a7a8",
+    "src/SumLoss.lean": "47f227c7d2ed2459423e787a7d5f2f51a390be016c692f41b51c85abe611622a",
+    "src/SumLossSmall.lean": "092af7bacbd58fec1570ded3ae2dd68a8a13d08cf4d088e9f5acecc8d46c9865",
+    "src/SumLossTail.lean": "671da800ba8eae21a1ef999cae2e82532abb27db9731cbc732eab113e2ed92fa",
+    "src/Tail.lean": "77de9042a022d95948278e8955838adca135599a8e39c3456d6c6be37db28bb9",
+    "src/TailA.lean": "9e32ab4f673432e2988febb212af75688ac94c9268ee745b92d6c10ce7211ff5",
+    "src/Tiny.lean": "abf7fb0c1eb96ce7bee1a87041ef4e4daee51f5740c2f76d58055cff35c8b426",
+    "src/TinyBound.lean": "f604d63d26be4039e2a608f4667453a60e9ecdb1677889028a7c07e1ede8a7ec",
+    "src/TinyGrid.lean": "b64f7a838fb05bcab55b9831486ccfe55a205252045073430125b7bb17aa8b81"
+  },
+  "targets": [
+    "LargeSieve.first_hit_lower",
+    "LargeSieve.first_hit_liminf",
+    "LargeSieve.first_hit_quantitative",
+    "LargeSieve.first_hit_cover"
+  ],
+  "toolchain": "leanprover/lean4:v4.36.0"
+}

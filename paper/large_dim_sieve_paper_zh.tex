@@ -1,0 +1,234 @@
+\documentclass[11pt,a4paper,UTF8]{ctexart}
+\usepackage[margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{定理}
+\newtheorem{lemma}[theorem]{引理}
+\newtheorem{corollary}[theorem]{推论}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\kap}{\kappa}
+\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks
+
+\title{\bfseries 在首次命中处作投影的下界筛法\\[4pt]
+\large 大维数下 $2\kappa+O(1/\kappa)$ 的充分筛选水平（中文译本）}
+\author{研究手稿 --- Lean~4.36.0 无条件形式化验证版}
+\date{2026 年 12 月 15 日}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Selberg 平方筛可以在每个被筛除元素的\emph{首次命中}处施加扣减。对每一次这样的扣减，我们在固定后续标签的条件下，将前面标签上的 Fourier 系数重新投影分布。容许的筛选水平依赖于首次命中位置以及固定的后续子集。在中心尺度上，新产生的误差恰好是一族非负投影缺陷之和；而在初始轮廓中引入半单位跳跃，正好抵消这些投影缺陷的一阶主项。由此，在标准单侧上维数乘积条件与无权余项估计下，对任意充分大的固定实维数 $\kappa$，我们在筛选指数 $2\kappa+C/\kappa$ 处建立正的下界筛（其中 $C$ 为绝对常数）。
+\end{abstract}
+
+\smallskip
+\noindent\textbf{形式化验证状态与贡献说明。}
+主定理（定理~\ref{main}）、其定量形式 $S\ge c_{\kappa,B}XV-R_1$ 以及多禁类覆盖推论（推论~1）均已在 \textbf{Lean~4.36.0} 中完成无条件形式化证明（共 77 个模块，除 Mathlib 外仅引入锁定版 Goldbach 证明仓中的单条初等 Mertens 引理，不依赖 Siegel 定理；共 919 条声明、763 条定理；零 \texttt{sorry}、零自定义公理；传递公理严格为 \texttt{propext}、\texttt{Classical.choice}、\texttt{Quot.sound}）。导出闭包已通过空环境独立 \texttt{leanchecker --from-export} 内核重放（见附录~\ref{app:lean}）。
+
+\smallskip\noindent
+本研究通过人机协作完成。核心数学证明与 Lean~4 形式化\textbf{主要由 AI 系统（GPT-6.3-Astra，经由 Dots 与 Codex）完成}，依托 Mathlib 及上述单条初等 Mertens 引理；Gemini~4~Neon（Antigravity）协助完成了顶层陈述与公理审计、复验包封装、英文稿修订与本中文译本整理。人类作者负责选题、工作流编排、独立复验与学术诚信审核，并对公开发布的成果承担责任。
+
+\section{主定理陈述与范围}
+设在一个有限非负加权空间上，对每个素数 $p<z$ 给定事件 $E_p$。记 $P(z)=\prod_{p<z}p$，并写
+\[
+ \operatorname{mass}\Big(\bigcap_{p\mid d}E_p\Big)=Xg(d)+r_d
+ \quad(d\mid P(z)),\qquad
+ g(d)=\prod_{p\mid d}g(p),\quad 0\le g(p)<1,\quad X>0.
+\]
+记 $S$ 为未命中任何事件的总质量，并令
+\[
+ V=\prod_{p<z}(1-g(p)),\qquad
+ R_j(Y)=\sum_{\substack{d\mid P(z)\\d<Y}}j^{\omega(d)}|r_d|\qquad (j=1,4).
+\]
+对固定实数 $\kappa>0$ 与 $B\ge0$，假设单侧上维数条件成立：
+\begin{equation}\label{dim}
+ \prod_{w\le p<y}(1-g(p))^{-1}
+ \le \left(\frac{\log y}{\log w}\right)^\kappa
+     \left(1+\frac B{\log w}\right)
+ \qquad(2\le w\le y\le z).
+\end{equation}
+这里既不要求配对的下维数条件，也不限制 $g(p)=O(1/p)$。
+
+\begin{theorem}\label{main}
+存在绝对常数 $C,\kappa_0>0$，使得对任意固定实数 $\kappa\ge\kappa_0$，若 \eqref{dim} 成立且当 $z\to\infty$ 时有 $R_1(z^{2\kappa+C/\kappa})=o(XV)$，则
+\[
+ \liminf_{z\to\infty}\frac{S}{XV}\ \ge\ \kappa^{-3/2}.
+\]
+\end{theorem}
+
+我们在小素数上施加一层预筛，以消去投影步中产生的 $4^{\omega(d)}$ 除数权。本定理既不宣称关于随 $z$ 增长的 $\kappa$ 的一致估计，也不给出显式数值起始维数 $\kappa_0$。
+
+作为对照，Selberg 经典的大维数估计 \cite[Section~14, (14.40)]{Sel}（见 \cite[Theorem~2]{Brady} 与 \cite[p.~38]{Ford}）给出的指数为 $2\kappa+0.4454$；而 \cite[p.~2]{Franze} 讨论的更简明的 $\Lambda^2\Lambda^-$ 计算给出的加法常数为 $19/36$。与这些基准相比，定理~\ref{main} 将充分筛选水平的加法盈余推至 $O(1/\kappa)\to 0$，而不再停留在正的固定常数。我们不声称将斜率降到 $2$ 以下，也不声称达到 \cite[Conjecture~1]{Brady} 所猜想的负次阶项，更不作最优性主张。
+
+\section{首次命中处的有限投影}
+按代价 $t_i=\log p_i/\log z\in(0,1)$ 递增排列所有标签 $i$，其局部密度为 $g_i=g(p_i)$（同样适用于任意形式标签，相同代价任意破平）。记指示变量 $b_i=\ind_{E_i}$，子集代价 $u(D)=\sum_{i\in D}t_i$，以及
+\[
+ q_D=\prod_{i\in D}\frac{g_i-b_i}{1-g_i},
+ \qquad L(y)=(y+\tfrac12)\ind_{y>0},\qquad
+ G=V\sum_D q_D L(r-u(D)),
+\]
+其中 $r>1$ 为实半径。记 $\E_0$ 为参考模型下的期望，其中 $b_i$ 是均值为 $g_i$ 的独立 Bernoulli 变量；记 $Z_A=\sum_{j\in A}t_j b_j$ 及 $Z=Z_{\rm all}$。在全未命中点处，$G=\E_0 L(r-Z)$。
+
+对给定的标记下标 $i$，记其前驱标签集合为 $A$，后继标签集合为 $D^+$。设 $t=t_i$、$h=(1-t)/2$，并定义
+\[
+ F_A(v)=\PP_0(Z_A<v),\qquad
+ m(y)=\E_0[L(y-Z_A)-L(y-t-Z_A)],\qquad
+ a(y)=\frac{m(y)}{F_A(y+h)}.
+\]
+约定分母为零时比值取零。由于差值仅在 $Z_A<y$ 时非零，恒有 $0\le a\le t+1/2$。针对本次命中构造辅助多项式：
+\begin{equation}\label{gi}
+ G_i=V\sum_{B'\subset D^+}q_{B'}\, a(r-u(B'))
+       \sum_{\substack{D\subset A\\ u(D)<r-u(B')+h}}q_D.
+\end{equation}
+当首次命中恰好发生在 $i$ 时，$q$ 中的第 $i$ 因子为 $-1$，而所有先前标签均未命中，故其 $q_D$ 等于 Bernoulli 子集概率除以 $\prod_{j\in A}(1-g_j)$。对每个 $B'$ 分别就 $D$ 求和即得此时 $G_i=G$。由此推出逐点不等式
+\begin{equation}\label{point}
+ G^2-\sum_i b_i G_i^2
+ \le \big(\E_0 L(r-Z)\big)^2\ind_{\text{无命中}}.
+\end{equation}
+限定在\emph{首次命中}至关重要：我们可以把剩余的筛选水平分配给任意先前标签，而不必局限于有界个额外因子。
+
+用 $b_i^2=b_i$ 化简 \eqref{point} 左侧的所有单项式，由 $t+2(r+h)=2r+1$ 可知每个单项式的总代价严格小于 $2r+1$。若 $V\sum_D q_D c_D$ 满足 $|c_D|\le K$，则展开到命中变量后的每个系数绝对值不超过 $K$（固定子集 $M$ 的绝对控制项为 $VK\prod_{i\in M}(1-g_i)^{-1}\prod_{j\notin M}(1+\frac{g_j}{1-g_j})=K$）。这里可取 $K=r+1/2$；单个平方在 $n$ 个标签上的系数控制和不超过 $K^2 3^n$，全部标记平方之和不超过 $K^2 n 3^{n-1}$，总计 $O_r(4^n)$。
+
+在参考模型下利用正交性 $\E_0 q_D^2=\prod_{i\in D}g_i/(1-g_i)$，\eqref{point} 左侧期望除以 $V$ 恰好等于
+\begin{equation}\label{finite}
+ \E_0 L(r-Z)^2-
+ \sum_i g_i(1-g_i)\E_0\frac{m(r-Z_{D^+})^2}{F_A(r-Z_{D^+}+h)}.
+\end{equation}
+由 Cauchy--Schwarz 不等式，在给定无命中值和该支撑截断的条件下，\eqref{gi} 中的常系数选取使独立平方范数最小。
+
+\section{单侧转移到 Poisson 极限模型}
+设 $W$ 为 $(0,1]$ 上强度为 $\kappa\,\dd t/t$ 的 Poisson 点过程全部点之和（$\E W=\kappa<\infty$）。将 $W$ 分解为 $(0,t)$ 上的 $U_t$ 与 $(t,1]$ 上的 $V_t$，则 $U_t$ 与 $tW$ 同分布且与 $V_t$ 独立。定义
+\[
+ F_t(y)=\PP(U_t<y),\qquad
+ m_t(y)=\E[L(y-U_t)-L(y-t-U_t)],\qquad h_t=(1-t)/2,
+\]
+并记 $y=r-V_t$，构造极限泛函
+\begin{equation}\label{limit}
+ \Phi(r)=\E L(r-W)^2-
+  \kappa\int_0^1 \E\frac{m_t(y)^2}{F_t(y+h_t)}\,\frac{\dd t}{t}.
+\end{equation}
+对非退化紧区间 $J\subset(1,\infty)$，记 $\langle f\rangle=|J|^{-1}\int_J f(r)\dd r$。
+
+\begin{lemma}\label{transfer}
+在条件 \eqref{dim} 与 $R_4(z^{1+2\sup J})=o(XV)$ 下，有
+\[
+ \liminf\frac{S}{XV}\ \ge\ \frac{\langle\Phi\rangle}{\langle(\E L(r-W))^2\rangle}.
+\]
+\end{lemma}
+
+\noindent\textit{证明概要。}
+令 $\mu_z=\sum_i g_i\delta_{t_i}$。由 \eqref{dim} 可得 $\mu_z([a,b))\le \kappa\log(b/a)+B/(a\log z)$ 及 $g(p)\le B/(\log p+B)$，因此每个二进带 $(2^{-j-1},2^{-j}]$ 具有 $O_{\kappa,B}(1)$ 质量，且在实现下极限的子列上可进一步抽出在 $(0,1]$ 紧子集上弱收敛到某测度 $\mu\le\nu=\kappa\,\dd t/t$ 的子列（在 $1$ 处无原子）。在 $[\epsilon,1)$ 上引入辅助独立 Bernoulli 虚标签，使其均值一致趋于 $0$ 且逼近 $(\nu-\mu)|_{[\epsilon,1]}$。该增广不改变比值 $S/(XV)$，且将余项比值放大不超过 $\prod_j(1+4e_j)/(1-e_j)=o_\epsilon(1)$。取缓慢趋零的对角子列使增广测度在紧集上收敛到 $\nu$，由此 $Z\Rightarrow W$ 且对任意 $t_i\to t>0$ 有 $(Z_A,Z_{D^+})\Rightarrow (U_t,V_t)$。由于 $U_t$ 分布连续且 $m^2/F_A\le (t_i+1/2)^2 F_A(y+h)$，比值在紧集上一致收敛；而小标记部分由 $m^2/F_A\le \E_0(\Delta_{t_i}L(y-Z_A))^2$ 的 $O_J(t_i)$ 积分界控制。对 \eqref{point} 就 $r\in J$ 积分并取极限即得引理。
+
+\section{密度估计与半单位抵消}
+记 $\sigma^2=\kappa/2$，$F(v)=\PP(W<v)$，密度记为 $p$。
+
+\begin{lemma}\label{density}
+对充分大的 $\kappa$，标准化变量 $(W-\kappa)/\sigma$ 具有密度 $f$ 与分布函数 $P$。在该范围内一致有（$i=0,1$）：
+\[
+ \left\|\frac{(f^{(i)})^2}{P}\right\|_1+\left\|\frac{(f^{(i)})^2}{P}\right\|_\infty\ll 1.
+\]
+此外 $\|p\|_\infty\ll\sigma^{-1}$，且对 $|v|\le 4$ 一致满足 $p(\kappa+v)\ge\frac{1}{4\sigma}$、$|p'(\kappa+v)|\ll\sigma^{-3}$。
+\end{lemma}
+
+\begin{lemma}\label{smooth}
+对 $0<t\le 1/2$，$V_t$ 的分布可分解为一个密度不超过 $O(1/\sigma)$ 的测度与一个总质量为 $O(\exp(-c_0\kappa))$ 的正测度之和（$c_0>0$ 为绝对常数）。
+\end{lemma}
+
+两引理均由特征函数 Fourier 反演得到：对引理~\ref{density}，低频区 $|\xi|\le\kappa^{1/12}$ 逼近标准正态，高频区衰减指数小，而比值 $(f^{(i)})^2/P$ 通过五点 Vandermonde 差商插值（无需下尾渐近）控制；对引理~\ref{smooth}，仅保留 $[1/2,1]$ 上的跳跃，当跳跃数 $n\ge\frac12\kappa\log 2$ 时其 $n$ 重卷积密度为 $O(n^{-1/2})=O(\sigma^{-1})$。
+
+现在取 $r=\kappa+c$（$|c|\le 1$），定义非负投影缺陷：
+\begin{equation}\label{defect}
+ \mathcal D=\kappa\int_0^1 t\,\E\left[
+ \frac{(F_t(y+h_t)-m_t(y)/t)^2}{F_t(y+h_t)}\right]\dd t,\qquad y=r-V_t.
+\end{equation}
+反复应用 Poisson 分部积分恒等式（Stein 恒等式）
+\[
+ \E[(\kappa-W)f_0(W)]=\kappa\int_0^1\E[f_0(W)-f_0(W+t)]\dd t,
+\]
+先取 $f_0(x)=L(r-x)$ 再取 $(\kappa-x)\ind_{x<r}$，经配方与分部积分可将 \eqref{limit} 化简为
+\begin{align}
+ \Phi(r)&=(c+\tfrac12)^2 F(r)-\mathcal D\notag\\
+ &\quad+\kappa\int_0^1\left\{tF(r+h_t)-\int_0^t F(r-u)\dd u
+   +c\big(F(r)-F(r-t)\big)\right\}\dd t.\label{reduced}
+\end{align}
+由引理~\ref{density} 及关键关系 $h_t+t/2=1/2$，第二行等于 $\frac{\kappa}{2}(c+\frac12)p(r)+O(\sigma^{-1})$。
+
+\begin{lemma}\label{loss}
+对 $|c|\le 1$ 一致有 $\mathcal D\ll 1/\sigma$。
+\end{lemma}
+
+\noindent\textit{证明核心。}
+分子中的差值在平方前恰好可写为
+\[
+ \frac1t\int_0^t\left\{\int_{-u}^{h_t}p_t(y+v)\dd v-\tfrac12 p_t(y-u)\right\}\dd u.
+\]
+由于 $h_t+t/2=1/2$，该带号测度的总质量恰好为零！这一\textbf{半单位抵消}使我们能减去 $p_t(y)$ 并由微积分基本定理转化为 $p_t'(y+w)$ 对全变差不超过 $1$ 的测度积分。令 $J_i=p_t^{(i)}{}^2/F_t$，在 $t<1/\kappa$ 处直接估计，在 $[1/\kappa,1/\sigma]$ 用 $i=0$，在 $[1/\sigma,1/2]$ 用 $i=1$ 并结合引理~\ref{smooth}，在 $(1/2,1]$ 用 $\|J_1\|_\infty$，三段积分总计 $O(1/\sigma)$。
+
+取充分大的绝对常数 $A_0$ 及区间 $J=[\kappa-\frac12+A_0/\kappa,\,\kappa-\frac12+2A_0/\kappa]$。在 $J$ 上主项至少为 $A_0/(8\sigma)$，压倒 $O(1/\sigma)$ 误差而给出 $\Phi(r)\ge 4/\sigma$；同时 $(\E L(r-W))^2\le \kappa$。于是引理~\ref{transfer} 在水平 $s=2\kappa+4A_0/\kappa$ 处给出：
+\[
+ R_4(z^s)=o(XV)\implies \liminf\frac{S}{XV}\ge 4\kappa^{-3/2}.
+\]
+
+\section{消去除数权与多禁类覆盖推论}
+对固定 $\kappa,B$，上式给出 $\delta>0$ 使得充分大 $z$ 满足 $R_4(z^s)\le \delta XV\implies S\ge 2\kappa^{-3/2}XV$。固定充分大整数 $m$，取 $\epsilon=1/(\kappa(4m+7))$，将 $t_p<\epsilon$ 的小素数划分为二进带 $\epsilon 2^{-j-1}\le t_p<\epsilon 2^{-j}$，在每带分别采用阶数为 $n_j=2(m+j)$ 与 $n_j+1$ 的上下 Bonferroni 多项式 $U_j,L_j$。由裂项恒等式构造全局上下界多项式，其系数绝对值均不超过 $1$，总代价不超过 $\epsilon(4m+6)<1/\kappa$，在独立模型下的期望均为 $V_s(1+O_{\kappa,B}(e^{-m}))$。
+
+将样本空间限制到小素数幸存者上，并将小素数事件置空，此时 $X'=XV_s$、$X'V_l=XV$，维数条件保持不变。对每个大素数无平方因子积 $d<z^s$，因为大素数个数不超过 $s/\epsilon$，故 $4^{\omega(d)}\le 4^{s/\epsilon}$ 仅为与 $z$ 无关的常数！于是
+\[
+ \frac{R'_4(z^s)}{XV}\ll_{\kappa,B} e^{-m}\epsilon^{-5\kappa}+4^{s/\epsilon}\frac{R_1(z^{s+1/\kappa})}{XV}.
+\]
+先取大 $m$ 再取大 $z$，即得定理~\ref{main}（取 $C=4A_0+1$），以及定量形式
+\[
+ S\ge c_{\kappa,B}XV-R_1(z^{2\kappa+C/\kappa}).
+\]
+
+\begin{corollary}
+对每个充分大的固定整数 $k$，若一段连续整数被至多 $N$ 个素数覆盖，且对每个素数 $p$ 至多禁用 $\min(k,p-1)$ 个剩余类，则该区间的长度不超过 $O_k(N^{2k+(C+1)/k})$。
+\end{corollary}
+
+\noindent\textit{证明要点。}
+取 $z=N(\log N)^{k+1}$ 与 $X=\lceil N^{2k+(C+1)/k}\rceil$，将 $p<z$ 补足至每素数禁用 $\min(k,p-1)$ 类。由 Mertens 乘积定理满足 \eqref{dim} 且 $V\asymp_k(\log z)^{-k}$；由中国剩余定理 $|r_d|\le k^{\omega(d)}$，故 $R_1(z^{2k+C/k})=o(XV)$；剩余不超过 $N$ 个大素数至多删去 $kN(1+X/z)=o(XV)$ 个整数，与定理~\ref{main} 矛盾。
+
+\appendix
+\begingroup\sloppy
+\section{Lean 4.36.0 无条件形式化验证清单}\label{app:lean}
+
+定理~\ref{main}、定量形式与推论~1 已在 Lean~4.36.0（\texttt{\scriptsize 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9}）与 Mathlib（\texttt{\scriptsize fc4f59e577feb1a4956671bc04ac18aaaf8cd842}）上无条件形式化。除 Mathlib 外，唯一外部依赖为锁定版 Goldbach 证明仓（\texttt{\footnotesize CGandGameEngineLearner/goldbach-proofs}，提交 \texttt{\scriptsize db8f5430ed530c5e27ef5c3cd4e66cd443203cff}）中的单条初等 Mertens 引理；不使用 Siegel 定理。
+
+顶层声明均位于 \texttt{src/Main.lean} 的 \texttt{LargeSieve} 命名空间：
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Lean 顶层声明 & 对应数学内容 \\
+\midrule
+\texttt{LargeSieve.first\_hit\_all} & 同一对 $(C,\kappa_0)$ 下同时给出四项主结论 \\
+\texttt{LargeSieve.first\_hit\_lower} & 单侧上维数与无权余项 $R_1$ 下水平 $2\kappa+C/\kappa$ 的一致下界筛 \\
+\texttt{LargeSieve.first\_hit\_liminf} & 定理~\ref{main}：$\liminf S/(XV)\ge \kappa^{-3/2}$ \\
+\texttt{LargeSieve.first\_hit\_quantitative} & 定量下界 $S\ge c_{\kappa,B}XV-R_1(z^{2\kappa+C/\kappa})$ \\
+\texttt{LargeSieve.first\_hit\_cover} & 推论~1：至多禁用 $\min(p-1,k)$ 类时的覆盖长度上界 $O_k(N^{2k+(C+1)/k})$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+全部 77 个模块（919 条声明、763 条定理）零缓存完整复编通过，传递公理严格为 $\{\text{\texttt{propext}},\,\text{\texttt{Classical.choice}},\,\text{\texttt{Quot.sound}}\}$。导出文件通过空环境独立 \texttt{leanchecker --from-export} 回放（返回 \texttt{Lean default kernel accepts the solution}，退出码 0）：
+\begin{itemize}
+\item 导出闭包 \texttt{large-sieve-export.jsonl}（421,113,535 字节）SHA-256：\\
+\texttt{\scriptsize f06d4c176aa813273dd4559f37e5194ec9aeb3d56ff4ab19c0a744b004b67a15}
+\item 离线复验包 \texttt{LargeSieve-4.36.0-offline.zip}（68,784,510 字节）SHA-256：\\
+\texttt{\scriptsize 866a6e68a675e470282521759b1e03c3d1a2b50b4161397e53197f9c1175d04c}
+\end{itemize}
+\endgroup
+
+\begin{thebibliography}{9}
+\bibitem{Brady} Z.~E.~Brady, \href{https://notzeb.com/phd-thesis.pdf\#page=10}{\emph{Sieves and iteration rules}}, Stanford PhD thesis, 2017.
+\bibitem{Ford} K.~Ford, \href{https://ford126.web.illinois.edu/sieve2023.pdf\#page=38}{\emph{Sieve methods lecture notes}}, Spring 2023.
+\bibitem{Franze} C.~S.~Franze, \href{https://arxiv.org/abs/1012.3809}{Sifting limits for the $\Lambda^2\Lambda^-$ sieve}, \emph{J. Number Theory} \textbf{131} (2011), 1962--1982.
+\bibitem{Sel} A.~Selberg, Lectures on sieves, in \href{https://link.springer.com/book/9783642410222}{\emph{Collected Papers}, vol.~II}, Springer, 1991, pp.~65--247.
+\end{thebibliography}
+\end{document}
